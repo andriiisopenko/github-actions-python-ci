@@ -139,3 +139,7 @@ Example response:
 
 
 
+
+## API Information
+
+The application provides health and API information endpoints.
