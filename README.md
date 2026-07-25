@@ -139,3 +139,9 @@ Example response:
 
 
 
+
+## API Information
+
+The application provides health and API information endpoints.
+
+All application changes are validated automatically with GitHub Actions.
