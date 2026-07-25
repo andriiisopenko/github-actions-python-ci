@@ -1,0 +1,46 @@
+name: Python CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clone project
+        uses: actions/checkout@v6
+
+      - name: Install Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.10"
+
+      - name: Download dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
+
+      - name: Create project build
+        run: |
+          python -m compileall app.py db.py
+          mkdir -p build
+          tar -czf build/python-app.tar.gz \
+            app.py \
+            db.py \
+            requirements.txt \
+            README.md
+
+      - name: Run unit tests
+        run: python -m pytest -v
+
+      - name: Upload project build
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-app-build
+          path: build/python-app.tar.gz
