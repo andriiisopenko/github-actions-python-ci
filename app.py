@@ -15,6 +15,14 @@ CORS(app, resources={r"/api/*": {"origins": "*"}})
 api = Api(app)
 
 
+@app.get("/api/health")
+def health_check():
+    return jsonify({
+        "status": "ok",
+        "service": "product-api"
+    }), 200
+
+
 # Define the resources
 class Products(Resource):
     def get(self):

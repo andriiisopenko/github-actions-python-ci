@@ -99,3 +99,13 @@ def test_update_and_delete_product(client):
     )
 
     assert missing_product_response.status_code == 404
+
+
+def test_health_check(client):
+    response = client.get("/api/health")
+
+    assert response.status_code == 200
+    assert response.get_json() == {
+        "status": "ok",
+        "service": "product-api"
+    }
