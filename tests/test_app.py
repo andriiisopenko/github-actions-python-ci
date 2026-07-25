@@ -109,3 +109,13 @@ def test_health_check(client):
         "status": "ok",
         "service": "product-api"
     }
+
+
+def test_api_info(client):
+    response = client.get("/api/info")
+
+    assert response.status_code == 200
+    assert response.get_json() == {
+        "name": "product-api",
+        "version": "1.0.0"
+    }
