@@ -23,6 +23,14 @@ def health_check():
     }), 200
 
 
+@app.get("/api/info")
+def api_info():
+    return jsonify({
+        "name": "product-api",
+        "version": "1.0.0"
+    }), 200
+
+
 # Define the resources
 class Products(Resource):
     def get(self):
