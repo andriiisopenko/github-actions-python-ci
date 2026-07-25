@@ -117,5 +117,5 @@ def test_api_info(client):
     assert response.status_code == 200
     assert response.get_json() == {
         "name": "product-api",
-        "version": "1.0.0"
+        "version": "1.0.1"
     }

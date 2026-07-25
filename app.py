@@ -27,7 +27,7 @@ def health_check():
 def api_info():
     return jsonify({
         "name": "product-api",
-        "version": "1.0.0"
+        "version": "1.0.1"
     }), 200
 
 
